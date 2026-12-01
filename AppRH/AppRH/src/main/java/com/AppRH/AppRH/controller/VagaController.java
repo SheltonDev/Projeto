@@ -1,8 +1,5 @@
 package com.AppRH.AppRH.controller;
 
-import javax.naming.Binding;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.annotation.Validated;
@@ -74,25 +71,54 @@ public class VagaController {
 
     public String detalhesVagasPost(@PathVariable("codigo") long codigo, @Validated Candidato candidato,
             BindingResult result, RedirectAttributes attributes) {
-                if(result.hasErrors()) {
-                    attributes.addFlashAttribute("mensagem", "Verifique os campos");
-                    return  "redirect:/{codigo}";
-                }
+        if (result.hasErrors()) {
+            attributes.addFlashAttribute("mensagem", "Verifique os campos");
+            return "redirect:/{codigo}";
+        }
 
-                //Bi duplicado
-                if (cr.findByBi(candidato.getBi())!= null) {
-                    attributes.addFlashAttribute("mensagem erro", "Bi duplicado");
-                    return "redirect:/{codigo}";
-                    
-                }
+        // Bi duplicado
+        if (cr.findByBi(candidato.getBi()) != null) {
+            attributes.addFlashAttribute("mensagem erro", "Bi duplicado");
+            return "redirect:/{codigo}";
+        }
 
-                Vaga vaga = vr.findByCodigo(codigo);
-                candidato.setVaga(vaga);
-                cr.save(candidato);
-                attributes.addFlashAttribute("mensagem", "Candidato adicionado com sucesso!");
-                return  "redirect:/{codigo}";
+        Vaga vaga = vr.findByCodigo(codigo);
+        candidato.setVaga(vaga);
+        cr.save(candidato);
+        attributes.addFlashAttribute("mensagem", "Candidato adicionado com sucesso!");
+        return "redirect:/{codigo}";
+        
 
     }
-    //Deletar o Candidato pelo Bi
+    // Deletar o Candidato pelo Bi
+        @RequestMapping ("/deletarCandidato")
+        public String deletarCandidato(String bi) {
+            Candidato candidato = cr.findByBi(bi);
+            Vaga vaga = candidato.getVaga();
+            String codigo = "" + vaga.getCodigo();
+            cr.delete(candidato);
+            return "redirect:/" +codigo;
+
+        }
+
+        // Metodos que atualizam vaga
+        // formulário edição de vaga
+        @RequestMapping(value="/editar-vaga", method = RequestMethod.GET)
+        public ModelAndView editarVaga(long codigo) {
+            Vaga vaga = vr.findByCodigo(codigo);
+            ModelAndView mv = new ModelAndView("vaga/update-vaga");
+            mv.addObject("vaga", vaga);
+            return mv;
+        }
+
+        //Update Vaga
+        @RequestMapping(value = "/editar-vaga", method = RequestMethod.POST)
+        public String updateVaga(@Validated Vaga vaga, BindingResult result, RedirectAttributes attributes){
+            vr.save(vaga);
+            attributes.addFlashAttribute("sucess", "vaga alterada com sucesso");
+            long codigoLong = vaga.getCodigo();
+            String codigo = "" +codigoLong;
+            return "redirect:/"+ codigo;
+        }
 
 }
