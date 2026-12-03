@@ -11,20 +11,32 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.AppRH.AppRH.model.Candidato;
 import com.AppRH.AppRH.model.Vaga;
-import com.AppRH.AppRH.repository.CandidadoRepositary;
-import com.AppRH.AppRH.repository.VagaRepositary;
+import com.AppRH.AppRH.repository.CandidadoRepository;
+import com.AppRH.AppRH.repository.VagaRepository;
 
-@Controller
+@Controller 
 public class VagaController {
 
-    private VagaRepositary vr;
-    private CandidadoRepositary cr;
+    
+    private VagaRepository vr;
+    
+
+    private CandidadoRepository cr;
+
+      public VagaController(VagaRepository vr) {
+        this.vr = vr;
+    }
 
     // Cadastra vaga
     @RequestMapping(value = "/cadastrarVaga", method = RequestMethod.GET)
     public String form() {
         return "vaga/formVaga";
     }
+
+    @RequestMapping(value = "/", method = RequestMethod.GET)
+public String index() {
+    return "vaga/index";
+}
 
     @RequestMapping(value = "/ cadastrarVaga", method = RequestMethod.POST)
     public String form(@Validated Vaga vaga, BindingResult result, RedirectAttributes attributes) {
@@ -77,7 +89,7 @@ public class VagaController {
         }
 
         // Bi duplicado
-        if (cr.findByBi(candidato.getBi()) != null) {
+        if (cr.findByRg(candidato.getRg()) != null) {
             attributes.addFlashAttribute("mensagem erro", "Bi duplicado");
             return "redirect:/{codigo}";
         }
@@ -87,13 +99,12 @@ public class VagaController {
         cr.save(candidato);
         attributes.addFlashAttribute("mensagem", "Candidato adicionado com sucesso!");
         return "redirect:/{codigo}";
-        
 
     }
     // Deletar o Candidato pelo Bi
         @RequestMapping ("/deletarCandidato")
-        public String deletarCandidato(String bi) {
-            Candidato candidato = cr.findByBi(bi);
+        public String deletarCandidato(String rg) {
+            Candidato candidato = cr.findByRg(rg);
             Vaga vaga = candidato.getVaga();
             String codigo = "" + vaga.getCodigo();
             cr.delete(candidato);

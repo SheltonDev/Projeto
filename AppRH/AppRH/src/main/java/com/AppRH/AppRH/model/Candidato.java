@@ -3,35 +3,39 @@ package com.AppRH.AppRH.model;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import jakarta.validation.constraints.NotEmpty;
 
-@Entity 
+@Entity
 public class Candidato {
 
     @Id
-    @GeneratedValue  
+    @GeneratedValue (strategy = GenerationType.IDENTITY)
     private long id;
 
-    @Column (unique = true)
-    private String bi;
+    @Column(unique = true)
+    private String rg;
 
-    @NotEmpty 
-    private  String nomeCandidato;
+    @NotEmpty
+    private String nomeCandidato;
 
-    @NotEmpty 
+    @NotEmpty
     private String email;
 
-    @ManyToOne 
-    private  Vaga vaga;
+    @ManyToOne
+    private Vaga vaga;
 
-    public String getBi() {
-        return bi;
+
+    
+
+    public String getRg() {
+        return rg;
     }
 
-    public void setBi(String bi) {
-        this.bi = bi;
+    public void setRg(String rg) {
+        this.rg = rg;
     }
 
     public String getNomeCandidato() {
@@ -56,6 +60,10 @@ public class Candidato {
 
     public void setVaga(Vaga vaga) {
         this.vaga = vaga;
+    }
+
+    public void setId(long id) {
+        this.id = id;
     }
 
 }

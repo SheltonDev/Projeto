@@ -16,11 +16,11 @@ public class Vaga implements Serializable {
     private  static final long serialVersionUID = 1L;
 
     @Id
-    @GeneratedValue (strategy = GenerationType.AUTO)
+    @GeneratedValue (strategy = GenerationType.IDENTITY)
     private long codigo;
 
     @NotEmpty 
-    private String nome;
+    private String name;
 
     @NotEmpty 
     private String data;
@@ -39,12 +39,15 @@ public class Vaga implements Serializable {
         this.codigo = codigo;
     }
 
-    public String getNome() {
-        return nome;
+    
+    
+
+    public String getName() {
+        return name;
     }
 
-    public void setNome(String nome) {
-        this.nome = nome;
+    public void setName(String name) {
+        this.name = name;
     }
 
     public String getData() {
