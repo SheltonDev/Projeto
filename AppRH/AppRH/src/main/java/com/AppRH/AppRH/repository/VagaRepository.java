@@ -5,5 +5,5 @@ import com.AppRH.AppRH.model.Vaga;
 
 public interface VagaRepository extends CrudRepository<Vaga, String>{
     Vaga findByCodigo(long codigo);
-    Vaga findByName(String name);
+    Vaga findByNome(String nome);
 }

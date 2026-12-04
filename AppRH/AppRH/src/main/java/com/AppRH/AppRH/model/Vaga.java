@@ -20,13 +20,25 @@ public class Vaga implements Serializable {
     private long codigo;
 
     @NotEmpty 
-    private String name;
+    private String nome;
 
     @NotEmpty 
     private String data;
 
     @NotEmpty 
     private String salario;
+
+    @NotEmpty
+    private String descricao;
+
+
+    public String getDescricao() {
+        return descricao;
+    }
+
+    public void setDescricao(String descricao) {
+        this.descricao = descricao;
+    }
 
     @OneToMany(mappedBy = "vaga", cascade = CascadeType.REMOVE)
     private List<Candidato> candidatos;
@@ -42,12 +54,12 @@ public class Vaga implements Serializable {
     
     
 
-    public String getName() {
-        return name;
+    public String getNome() {
+        return nome;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setNome(String nome) {
+        this.nome = nome;
     }
 
     public String getData() {

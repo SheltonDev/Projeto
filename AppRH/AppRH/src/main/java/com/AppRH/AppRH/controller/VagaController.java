@@ -1,5 +1,6 @@
 package com.AppRH.AppRH.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.annotation.Validated;
@@ -17,15 +18,11 @@ import com.AppRH.AppRH.repository.VagaRepository;
 @Controller 
 public class VagaController {
 
-    
+    @Autowired 
     private VagaRepository vr;
     
-
+    @Autowired 
     private CandidadoRepository cr;
-
-      public VagaController(VagaRepository vr) {
-        this.vr = vr;
-    }
 
     // Cadastra vaga
     @RequestMapping(value = "/cadastrarVaga", method = RequestMethod.GET)
@@ -37,8 +34,8 @@ public class VagaController {
 public String index() {
     return "vaga/index";
 }
-
-    @RequestMapping(value = "/ cadastrarVaga", method = RequestMethod.POST)
+    
+    @RequestMapping(value = "/cadastrarVaga", method = RequestMethod.POST)
     public String form(@Validated Vaga vaga, BindingResult result, RedirectAttributes attributes) {
 
         if (result.hasErrors()) {
@@ -53,7 +50,7 @@ public String index() {
     // Lista Vagas
     @RequestMapping("/vagas")
     public ModelAndView listaVagas() {
-        ModelAndView mv = new ModelAndView("vaga/listaVaga");
+        ModelAndView mv = new ModelAndView("vaga/listaVaga.html");
         Iterable<Vaga> vagas = vr.findAll();
         mv.addObject("vagas", vagas);
         return mv;
@@ -81,6 +78,8 @@ public String index() {
 
     }
 
+    // Adiciona candidato a vaga
+    @RequestMapping(value = "/{codigo}", method = RequestMethod.POST)
     public String detalhesVagasPost(@PathVariable("codigo") long codigo, @Validated Candidato candidato,
             BindingResult result, RedirectAttributes attributes) {
         if (result.hasErrors()) {
@@ -90,7 +89,7 @@ public String index() {
 
         // Bi duplicado
         if (cr.findByRg(candidato.getRg()) != null) {
-            attributes.addFlashAttribute("mensagem erro", "Bi duplicado");
+            attributes.addFlashAttribute("mensagem_erro", "Bi duplicado");
             return "redirect:/{codigo}";
         }
 
@@ -114,7 +113,7 @@ public String index() {
 
         // Metodos que atualizam vaga
         // formulário edição de vaga
-        @RequestMapping(value="/editar-vaga", method = RequestMethod.GET)
+        @RequestMapping(value="/editarVaga", method = RequestMethod.GET)
         public ModelAndView editarVaga(long codigo) {
             Vaga vaga = vr.findByCodigo(codigo);
             ModelAndView mv = new ModelAndView("vaga/update-vaga");
@@ -123,7 +122,7 @@ public String index() {
         }
 
         //Update Vaga
-        @RequestMapping(value = "/editar-vaga", method = RequestMethod.POST)
+        @RequestMapping(value = "/editarVagaPost", method = RequestMethod.POST)
         public String updateVaga(@Validated Vaga vaga, BindingResult result, RedirectAttributes attributes){
             vr.save(vaga);
             attributes.addFlashAttribute("sucess", "vaga alterada com sucesso");
