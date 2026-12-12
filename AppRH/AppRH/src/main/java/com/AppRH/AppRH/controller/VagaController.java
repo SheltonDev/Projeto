@@ -31,7 +31,7 @@ public class VagaController {
     }
 
     @RequestMapping(value = "/", method = RequestMethod.GET)
-public String index() {
+    public String index() {
     return "vaga/index";
 }
     
@@ -46,6 +46,7 @@ public String index() {
         attributes.addFlashAttribute("mensagem", "vaga cadastrada com sucesso!");
         return "redirect:/cadastrarVaga";
     }
+
 
     // Lista Vagas
     @RequestMapping("/vagas")
@@ -88,7 +89,7 @@ public String index() {
         }
 
         // Bi duplicado
-        if (cr.findByRg(candidato.getRg()) != null) {
+        if (cr.findByBi(candidato.getBi()) != null) {
             attributes.addFlashAttribute("mensagem_erro", "Bi duplicado");
             return "redirect:/{codigo}";
         }
@@ -102,8 +103,8 @@ public String index() {
     }
     // Deletar o Candidato pelo Bi
         @RequestMapping ("/deletarCandidato")
-        public String deletarCandidato(String rg) {
-            Candidato candidato = cr.findByRg(rg);
+        public String deletarCandidato(String bi) {
+            Candidato candidato = cr.findByBi(bi);
             Vaga vaga = candidato.getVaga();
             String codigo = "" + vaga.getCodigo();
             cr.delete(candidato);
@@ -131,4 +132,14 @@ public String index() {
             return "redirect:/"+ codigo;
         }
 
+        //Listar candidatos
+        @RequestMapping("/listarCandidatos")
+        public ModelAndView listarCandidatos() {
+        ModelAndView mv = new ModelAndView("vaga/listaCandidato.html");
+        Iterable<Candidato> candidatos = cr.findAll();
+        mv.addObject("candidatos", candidatos);
+        return mv;
+        }
+
+    
 }

@@ -38,12 +38,26 @@
 				<div class="collapse navbar-collapse" id="navbarNav">
 					<ul class="navbar-nav">
 						<li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Home</a></li>
-
 						<li class="nav-item"><a class="nav-link" href="/vagas">
-								Listar Vagas
+								Vagas
+							</a></li>
+						<li class="nav-item"><a class="nav-link" href="/listarCandidatos">
+								Candidatos
+							</a></li>
+
+						<li class="nav-item"><a class="nav-link" href="/listarFuncionarios">
+								Funcionários
 							</a></li>
 						<li class="nav-item"><a class="nav-link" href="/cadastrarVaga">
 								Cadastrar Vaga
+							</a></li>
+				
+						<li class="nav-item"><a class="nav-link" href="/cadastrarFuncionario">
+								Cadastar Funcionário
+							</a></li>
+			
+						<li class="nav-item"><a class="nav-link" href="/logout">
+								Sair
 							</a></li>
 
 					</ul>
@@ -58,21 +72,68 @@
 
 		<div class="row">
 
-			<div class="col">
-				<div class="card text-center">
-					<div class="card-header  card-title">
-						<h3>Vagas</h3>
-					</div>
-					<div class="card-body">
-						<p class="card-text"></p>
-						<a href="/vagas" class="btn btn-primary">Listar Vagas</a> <a href="/cadastrarVaga"
-							class="btn btn-success">Cadastrar Vagas</a>
-					</div>
+			<div class="container">
+	<br><br>
+
+	<!-- LINHA 1: cards -->
+	<div class="row">
+		<div class="col">
+			<div class="card text-center">
+				<div class="card-header card-title"><h3>Vagas</h3></div>
+				<div class="card-body">
+					<a href="/vagas" class="btn btn-primary">Listar Vagas</a>
+					<a href="/cadastrarVaga" class="btn btn-success">Cadastrar Vagas</a>
 				</div>
 			</div>
-
-
 		</div>
+
+		<div class="col">
+			<div class="card text-center">
+				<div class="card-header card-title"><h3>Candidatos</h3></div>
+				<div class="card-body">
+					<a href="/candidatos" class="btn btn-primary">Listar Candidatos</a>
+					<a href="/cadastrarCandidato" class="btn btn-success">Cadastrar Candidatos</a>
+				</div>
+			</div>
+		</div>
+	</div> <!-- fecha a LINHA 1 aqui -->
+
+	<br>
+
+	<!-- LINHA 2: pesquisa, fora da linha 1 -->
+	<div class="row justify-content-center">
+		<div class="col-md-10">
+			<div class="card text-center">
+				<div class="card-header card-title">
+					<h3>&lt;&lt; Pesquisar no sistema &gt;&gt;</h3>
+				</div>
+				<div class="card-body">
+					<form action="/pesquisar" method="get">
+						<div class="row align-items-center">
+							<div class="col-md-3"><strong>Tipo de busca:</strong></div>
+							<div class="col-md-3">
+								<select name="tipoBusca" class="form-control">
+									<option value="">Escolher...</option>
+									<option value="vaga">Vaga</option>
+									<option value="candidato">Candidato</option>
+									<option value="funcionario">Funcionário</option>
+								</select>
+							</div>
+							<div class="col-md-4">
+								<input type="text" name="termo" class="form-control" placeholder="Insira sua pesquisa...">
+							</div>
+							<div class="col-md-2">
+								<button type="submit" class="btn btn-primary btn-block">Pesquisar</button>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+		
 
 		<br>
 

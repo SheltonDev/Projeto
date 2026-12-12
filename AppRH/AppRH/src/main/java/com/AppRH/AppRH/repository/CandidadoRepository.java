@@ -12,8 +12,7 @@ public interface CandidadoRepository extends CrudRepository <Candidato, String> 
     Iterable <Candidato>findByVaga(Vaga vaga);
 
     Candidato findById(long id);
-
-    Candidato findByRg(String rg);
+    Candidato findByBi(String Bi);
 
     List<Candidato>findByNomeCandidato(String nomeCandidato);
 }

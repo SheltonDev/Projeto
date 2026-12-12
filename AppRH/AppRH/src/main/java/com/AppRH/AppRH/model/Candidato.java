@@ -16,7 +16,7 @@ public class Candidato {
     private long id;
 
     @Column(unique = true)
-    private String rg;
+    private String Bi;
 
     @NotEmpty
     private String nomeCandidato;
@@ -28,14 +28,13 @@ public class Candidato {
     private Vaga vaga;
 
 
-    
 
-    public String getRg() {
-        return rg;
+    public String getBi() {
+        return Bi;
     }
 
-    public void setRg(String rg) {
-        this.rg = rg;
+    public void setBi(String Bi) {
+        this.Bi = Bi;
     }
 
     public String getNomeCandidato() {
